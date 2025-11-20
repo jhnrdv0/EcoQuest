@@ -1,0 +1,15 @@
+.custom-background {
+    background-image: url('/public/assets/images/background-image.png');
+    position: relative;
+    background-size: cover;      
+    background-repeat: no-repeat; 
+    background-position: center; 
+    background-attachment: fixed;
+}
+
+.eco {
+    text-shadow: 4px 8px 0 black;
+}
+.box {
+    box-shadow: 2px 4px 0 black;
+}

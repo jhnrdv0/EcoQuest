@@ -1,5 +1,5 @@
 .custom-background {
-    background-image: url('/public/assets/images/background-image.png');
+    background-image: url('../assets/images/background-image.png');
     position: relative;
     background-size: cover;      
     background-repeat: no-repeat; 

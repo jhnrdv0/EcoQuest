@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/background.css">
+    <link rel="shortcut icon" href="../assets/images/eco-fav-icon.png" type="image/x-icon">
+    <title>EcoQuest | Solar Power Game</title>
+    <style>
+        .box { border: 4px solid #000; box-shadow: 4px 4px 0px #000; }
+        .shadow-btn-green { box-shadow: 4px 4px 0px #047857; }
+        .text-shadow-lg { text-shadow: 2px 2px #000; }
+        canvas { touch-action: none; }
+        .btn-press:active { transform: scale(0.9); background-color: rgba(255,255,255,0.4); }
+        
+        /* Force hide mobile controls ONLY on screens larger than 1024px (Desktops).
+           Tablets (768px - 1023px) will still see the buttons.
+        */
+        @media (min-width: 1024px) {
+            .mobile-controls { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-cyan-100 min-h-screen overflow-hidden font-new relative select-none">
+    
+    <div class="max-w-7xl mx-auto h-screen flex flex-col p-4 relative z-10">
+        <!-- Header / HUD -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 mb-2 md:mb-4">
+            <!-- Exit Button -->
+            <button id="backBtn" class="box bg-white p-2 rounded-lg hover:bg-gray-100 transition self-center md:self-auto">
+                <span class="lg:text-2xl text-[18px] flex items-center gap-2">
+                    <img src="../assets/images/home.png" alt="🏠" class="h-8 w-8 lg:w-10">
+                    Exit
+                </span>
+            </button>
+
+            <!-- Game Stats (Scoreboard) -->
+            <div id="hud-area" class="flex justify-center items-center gap-4 text-black text-xl md:text-2xl w-full md:w-auto hidden">
+                <!-- Level Counter -->
+                <div class="box bg-yellow-300 px-4 py-2 rounded-lg">
+                    Level: <span id="current-level" class="font-bold">1</span>
+                </div>
+                <!-- Battery Tracker -->
+                <div class="box bg-gray-800 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                    <span>🔋 Battery:</span>
+                    <div class="w-24 h-6 bg-gray-600 rounded border-2 border-white relative overflow-hidden">
+                        <div id="hud-battery-bar" class="h-full bg-green-500 transition-all duration-200" style="width: 0%;"></div>
+                    </div>
+                    <span id="hud-battery-text">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div id="gameScreen" class="flex-grow flex flex-col items-center justify-center p-2 md:p-4 hidden relative">
+            
+            <!-- Game Canvas Container -->
+            <!-- 
+                The lg:w-[75vw] lg:h-[65vh] units are now set, and conflicting aspect ratio classes 
+                (aspect-square, md:aspect-video) are correctly overridden or selectively applied 
+                to ensure the desired behavior on different screen sizes.
+            -->
+            <div class="relative w-[90%] aspect-square md:w-[70%] md:aspect-video lg:w-[75vw] lg:h-[65vh] lg:max-w-full lg:max-h-full box bg-black rounded-xl overflow-hidden shadow-2xl border-4 border-black transition-all duration-300">
+                <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+                
+                <!-- In-Game UI Overlay -->
+                <div class="absolute top-4 right-4 text-right pointer-events-none">
+                    <div id="efficiency-display" class="text-lg md:text-2xl font-bold text-gray-500 text-shadow-lg">0% Efficiency</div>
+                </div>
+
+                <!-- Desktop Hint (Only shows on LG+) -->
+                <div class="absolute bottom-4 w-full text-center text-white/50 text-sm hidden lg:block pointer-events-none font-sans">
+                    Use Left/Right Arrow Keys to Rotate Panel
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <!-- Visible on devices up to 1023px (mobile/tablet) -->
+            <div class="mobile-controls flex lg:hidden w-[90%] md:w-[70%] justify-between items-center mt-4 gap-4 px-2">
+                <button id="btn-left" class="btn-press flex-1 box bg-blue-500 text-white py-4 rounded-xl text-4xl font-bold shadow-[4px_4px_0px_#1e3a8a] active:shadow-[2px_2px_0px_#1e3a8a] active:translate-y-1 transition-all flex justify-center items-center">
+                    <span>⬅️</span>
+                </button>
+                
+                <div class="w-4"></div>
+
+                <button id="btn-right" class="btn-press flex-1 box bg-blue-500 text-white py-4 rounded-xl text-4xl font-bold shadow-[4px_4px_0px_#1e3a8a] active:shadow-[2px_2px_0px_#1e3a8a] active:translate-y-1 transition-all flex justify-center items-center">
+                    <span>➡️</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Start Game Modal -->
+    <div id="startModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
+        <div class="bg-yellow-400 w-[90%] md:w-[500px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative box">
+            <h2 class="text-4xl text-black font-new text-shadow-lg mb-4">SOLAR CATCHER</h2>
+            <div class="mb-6 box bg-white p-4 rounded-lg">
+                <p id="level-title-text" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-2">
+                    Level 1
+                </p>
+                <div class="text-left text-lg space-y-2 text-gray-800">
+                    <p>☀️ The Sun moves across the sky.</p>
+                    <p>📐 <b>Rotate</b> your panel to face it.</p>
+                    <p>⚡ <b>Charge</b> battery to <span class="text-green-600 font-bold">100%</span> before sunset!</p>
+                </div>
+            </div>
+
+            <button id="startBtn" class="box bg-green-500 text-white w-full py-3 rounded-lg text-2xl font-bold shadow-btn-green hover:brightness-110 transition animate-pulse">
+                START DAY ▶️
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Over / Level Complete Modal -->
+    <div id="gameModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 items-center justify-center">
+        <div class="bg-cyan-500 w-[90%] md:w-[450px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative box">
+            <h2 id="modalTitle" class="text-4xl text-white font-new text-shadow-lg mb-4">LEVEL COMPLETE!</h2>
+            <p id="modalMessage" class="text-lg font-bold mb-6 text-white/90">Battery fully charged!</p>
+            
+            <div class="flex flex-col gap-3">
+                <button id="actionBtn" class="box bg-yellow-400 text-black py-3 rounded-lg text-xl font-bold shadow-btn-green hover:brightness-110 transition">
+                    NEXT LEVEL ➡️
+                </button>
+                <button id="menuBtn" class="box bg-white text-black py-3 rounded-lg text-xl font-bold hover:brightness-95 transition">
+                    BACK TO MENU 🏠
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/solar.js?v=1.1"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/background.css">
+    <link rel="shortcut icon" href="../assets/images/eco-fav-icon.png" type="image/x-icon">
+    <title>EcoQuest | Carbon Budget Game</title>
+    <style>
+        .shadow-btn-green { box-shadow: 4px 4px 0px #047857; }
+        .text-shadow-lg { text-shadow: 2px 2px #000; }
+        /* Card Animation Styles */
+        .choice-card {
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+        }
+        .choice-card:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 6px 6px 0px #000;
+        }
+        .choice-card:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+        .animate-shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="bg-cyan-100 min-h-screen overflow-hidden font-new relative">
+    
+    <div class="max-w-6xl mx-auto h-screen flex flex-col p-4 relative z-10">
+        <!-- Header / HUD -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 mb-2 md:mb-4">
+            <!-- Exit Button -->
+            <button id="backBtn" class="box bg-white p-2 rounded-lg hover:bg-gray-100 transition self-center md:self-auto">
+                <span class="lg:text-2xl text-[18px] flex items-center gap-2">
+                    <img src="../assets/images/home.png" alt="🏠" class="h-8 w-8 lg:w-10">
+                    Exit
+                </span>
+            </button>
+
+            <!-- Game Stats (Scoreboard) -->
+            <!-- Added ID 'hud-area' for JS control -->
+            <div id="hud-area" class="flex justify-center items-center gap-4 text-black text-xl md:text-2xl w-full md:w-auto hidden">
+                <!-- Level Counter -->
+                <div class="box bg-yellow-300 px-4 py-2 rounded-lg">
+                    Level: <span id="current-level" class="font-bold">1</span>
+                </div>
+                <!-- Goal Tracker -->
+                <div class="box bg-green-500 text-white px-4 py-2 rounded-lg">
+                    Low Carbon Choices: <span id="current-goal" class="font-bold">0</span>/<span id="max-goal">3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <!-- Added ID 'gameScreen' so JS can toggle visibility -->
+        <div id="gameScreen" class="grow flex flex-col items-center justify-center p-2 md:p-4 hidden">
+            <!-- Budget Display -->
+            <!-- Added ID 'budget-container' for color changing logic -->
+            <div id="budget-container" class="w-full max-w-2xl mb-6 p-4 md:p-6 box bg-gray-700 text-white rounded-xl shadow-xl border-4 border-black transition-colors duration-300">
+                <div class="text-xl md:text-3xl font-bold mb-2 text-center text-yellow-300">
+                    CARBON BUDGET REMAINING
+                </div>
+                <div class="text-center">
+                    <span id="current-budget" class="text-5xl md:text-6xl font-bold text-white">5.0</span>
+                    <span class="text-3xl md:text-4xl"> kg CO₂</span>
+                </div>
+                <div id="budget-bar-container" class="mt-4 w-full bg-gray-500 rounded-full h-4 md:h-6 border-2 border-black overflow-hidden">
+                    <div id="budget-bar" class="h-full bg-green-500 transition-all duration-500 ease-in-out" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Instruction & Choices Container -->
+            <div class="w-full max-w-5xl bg-white p-4 md:p-6 box rounded-xl shadow-2xl border-4 border-black overflow-y-auto max-h-[50vh] md:max-h-[60vh] lg:max-h-[55vh]">
+                <p id="instruction-text" class="text-center text-lg md:text-2xl font-bold mb-4 text-gray-700">
+                    Make choices carefully!
+                </p>
+                <!-- Activities Grid -->
+                <div id="choices-container" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 pb-2">
+                    <!-- Cards will be injected here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Game Modal -->
+    <div id="startModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
+        <div class="bg-yellow-400 w-[90%] md:w-[500px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative box">
+            <h2 class="text-4xl text-black font-new text-shadow-lg mb-4">CARBON BUDGET</h2>
+            <div class="mb-6 box bg-white p-4 rounded-lg">
+                <p id="level-title-text" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-2">
+                    Level 1
+                </p>
+                <p id="start-instruction-text" class="text-base md:text-lg font-bold text-gray-800 leading-relaxed">
+                    Loading...
+                </p>
+            </div>
+
+            <button id="startBtn" class="box bg-green-500 text-white w-full py-3 rounded-lg text-2xl font-bold shadow-btn-green hover:brightness-110 transition animate-pulse">
+                START GAME ▶️
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Over / Level Complete Modal -->
+    <div id="gameModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 items-center justify-center">
+        <div class="bg-cyan-500 w-[90%] md:w-[450px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative box">
+            <h2 id="modalTitle" class="text-4xl text-white font-new text-shadow-lg mb-4">LEVEL COMPLETE!</h2>
+            <p id="modalMessage" class="text-lg font-bold mb-6 text-white/90">You successfully managed your budget!</p>
+            
+            <div class="flex flex-col gap-3">
+                <button id="actionBtn" class="box bg-yellow-400 text-black py-3 rounded-lg text-xl font-bold shadow-btn-green hover:brightness-110 transition">
+                    NEXT LEVEL ➡️
+                </button>
+                <button id="menuBtn" class="box bg-white text-black py-3 rounded-lg text-xl font-bold hover:brightness-95 transition">
+                    BACK TO MENU 🏠
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/carbon.js?v=2.0"></script>
+</body>
+</html>

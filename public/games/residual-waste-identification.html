@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/background.css">
+    <link rel="stylesheet" href="../css/residual.css">
+    <link rel="shortcut icon" href="../assets/images/eco-fav-icon.png" type="image/x-icon">
+    <title>EcoQuest | Residual Identification</title>
+</head>
+<body class="bg-cyan-100 min-h-screen overflow-hidden font-new relative">
+    
+    <div class="max-w-6xl mx-auto h-screen flex flex-col p-4 relative z-10">
+        <!-- Header / HUD -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-2 md:gap-4 mb-2 md:mb-4">
+            <!-- Exit Button -->
+            <button id="backBtn" class="box bg-white p-2 rounded-lg hover:bg-gray-100 transition self-center md:self-auto">
+                <span class="lg:text-2xl text-[18px] flex items-center gap-2">
+                    <img src="../assets/images/home.png" alt="🏠" class="h-8 w-8 lg:w-10">
+                    Exit
+                </span>
+            </button>
+            <!-- Stats Bar -->
+            <div class="box bg-yellow-300 px-4 md:px-6 py-2 rounded-lg flex flex-wrap justify-center gap-4 md:gap-8 text-lg md:text-2xl text-black w-full md:w-auto">
+                <div>Level: <span id="levelDisplay">1</span></div>
+                <div>⌛ <span id="timeDisplay">30</span></div>
+                <div title="Target items to find">🗑️ <span id="foundDisplay">0</span>/<span id="goalDisplay">3</span></div>
+                <div class="text-red-500" title="Lives">❤️ <span id="livesDisplay">2</span></div>
+            </div>
+        </div>
+        <!-- Instructions Header -->
+        <div class="text-center mb-2 md:mb-4">
+            <h1 class="text-2xl md:text-4xl text-gray-800 text-shadow-sm mb-1">FIND RESIDUAL WASTE!</h1>
+            <p class="text-gray-700 md:text-xl text-sm" id="gameInstructionText">Tap the items that is a residual.</p>
+        </div>
+
+        <!-- Game Grid Area -->
+        <div class="flex-1 flex flex-col items-center justify-center overflow-y-auto">
+            <!-- The Grid -->
+            <div id="gameGrid" class="grid gap-4 p-2 w-full max-w-5xl transition-all duration-300">
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decoration -->
+    <img src="../assets/images/ninja.png" alt="Ninja" class="h-40 md:h-80 absolute bottom-0 left-0 opacity-20 pointer-events-none z-0">
+    <img src="../assets/images/trashbin.png" alt="Bin" class="h-32 md:h-60 absolute bottom-0 right-0 opacity-20 pointer-events-none z-0">
+
+    <div id="startModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden z-50 items-center justify-center">
+        <div class="bg-white w-[90%] md:w-[500px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative">
+            <h2 class="text-3xl md:text-4xl text-cyan-600 font-new text-shadow-sm mb-4">LEVEL <span id="startModalLevel">1</span></h2>
+            
+            <div class="bg-yellow-100 border-2 border-dashed border-yellow-500 p-4 rounded-lg mb-6">
+                <p id="startModalInstructions" class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed">
+                </p>
+            </div>
+
+            <button id="startBtn" class="box bg-green-500 text-white w-full py-3 rounded-lg text-2xl font-bold shadow-btn-green hover:brightness-110 transition animate-pulse">
+                START GAME ▶️
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Over / Level Complete Modal -->
+    <div id="gameModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 items-center justify-center">
+        <div class="bg-cyan-500 w-[90%] md:w-[450px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative">
+            <h2 id="modalTitle" class="text-4xl text-white font-new text-shadow-lg mb-4">LEVEL COMPLETE!</h2>
+            <p id="modalMessage" class="text-lg font-bold mb-6 text-white/90">You identified all the residual waste!</p>
+            
+            <div class="flex flex-col gap-3">
+                <button id="actionBtn" class="box bg-yellow-400 text-black py-3 rounded-lg text-xl font-bold shadow-btn-green hover:brightness-110 transition">
+                    NEXT LEVEL ➡️
+                </button>
+                <button id="menuBtn" class="box bg-white text-black py-3 rounded-lg text-xl font-bold shadow-btn-red hover:bg-gray-100 transition">
+                    BACK TO MENU 🏠
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="../js/residual.js?v=1.1"></script>
+</body>
+</html>

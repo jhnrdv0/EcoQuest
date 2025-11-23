@@ -13,3 +13,43 @@
 .box {
     box-shadow: 2px 4px 0 black;
 }
+
+@media screen and (max-width: 325px) {
+    .homesm {
+        height: 70px;
+    }
+}
+
+.box {
+    border: 4px solid black;
+    box-shadow: 6px 6px 0px rgba(0,0,0,1);
+}
+        
+.shadow-btn-green { box-shadow: 0 4px 0 #15803d; }
+.shadow-btn-green:active { box-shadow: 0 0 0 #15803d; transform: translateY(4px); }
+        
+.shadow-btn-red { box-shadow: 0 4px 0 #b91c1c; }
+.shadow-btn-red:active { box-shadow: 0 0 0 #b91c1c; transform: translateY(4px); }
+
+/* Game Specific Animations */
+.trash-item {
+    cursor: grab;
+    touch-action: none; 
+    transition: transform 0.1s;
+}
+.trash-item:active { cursor: grabbing; transform: scale(1.1); }        
+.reject-anim { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+.correct-anim { animation: pop 0.3s ease-out; }
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(4px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+    40%, 60% { transform: translate3d(8px, 0, 0); }
+}
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(0); opacity: 0;}
+}
+.bin-hover { transform: scale(1.05); filter: brightness(1.1); }

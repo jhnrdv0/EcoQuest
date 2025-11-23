@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/background.css">
+    <link rel="shortcut icon" href="../assets/images/eco-fav-icon.png" type="image/x-icon">
+    <title>EcoQuest | Waste Segregation Game</title>
+    <style>
+        body {touch-action: none;}
+    </style>
+</head>
+<body class="bg-cyan-100 min-h-screen overflow-hidden select-none font-new">
+    
+    <div class="max-w-6xl mx-auto h-screen flex flex-col p-4 relative">
+        <!-- Mennu Timer Section -->
+        <div class="flex justify-between items-center mb-4">
+            <button id="backBtn" class="box bg-white p-2 rounded-lg hover:bg-gray-100 transition">
+                <span class="lg:text-2xl text-[18px]"><img src="../assets/images/home.png" alt="🏠" class="h-8 w-8 lg:w-12">Exit</span>
+            </button>
+
+            <div class="box bg-yellow-300 px-6 py-2 rounded-lg flex gap-6 text-xl md:text-2xl text-black">
+                <div>Level: <span id="levelDisplay">1</span></div>
+                <div>⌛ <span id="timeDisplay">30</span></div>
+                <div>✅ <span id="scoreDisplay">0</span>/<span id="goalDisplay">0</span></div>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col items-center justify-start py-4">
+            <div id="trashContainer" class="w-full min-h-[120px] bg-white/50 border-4 border-black rounded-xl p-4 flex flex-wrap justify-center gap-4 mb-8"></div>
+            <img src="../assets/images/ninja.png" alt="Ninja" class="h-70 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-20 pointer-events-none z-0">
+        </div>
+        <!-- Trash Bin Section -->
+        <div class="flex justify-center items-end gap-2 md:gap-8 pb-4 md:pb-10 z-30 relative">
+            <div class="drop-zone container-trash" data-type="bio">
+                <div class="w-24 h-28 md:w-32 md:h-40 bg-green-500 box rounded-b-xl border-t-0 flex items-center justify-center relative">
+                    <div class="absolute -top-4 w-[110%] h-6 bg-green-700 border-4 border-black rounded-full"></div>
+                    <span class="text-4xl md:text-5xl">🍏</span>
+                </div>
+                <div class="mt-2 font-bold bg-white border-2 border-black px-3 py-1 rounded shadow-[1px_1px_0px_black]">BIO</div>
+            </div>
+            
+            <div class="drop-zone container-trash" data-type="recycle">
+                <div class="w-24 h-28 md:w-32 md:h-40 bg-blue-500 box rounded-b-xl border-t-0 flex items-center justify-center relative">
+                    <div class="absolute -top-4 w-[110%] h-6 bg-blue-700 border-4 border-black rounded-full"></div>
+                    <span class="text-4xl md:text-5xl">🥤</span>
+                </div>
+                <div class="mt-2 font-bold bg-white border-2 border-black px-3 py-1 rounded shadow-[1px_1px_0px_black]">RECYCLE</div>
+            </div>
+
+            <div class="drop-zone container-trash" data-type="residual">
+                <div class="w-24 h-28 md:w-32 md:h-40 bg-gray-500 box rounded-b-xl border-t-0 flex items-center justify-center relative">
+                    <div class="absolute -top-4 w-[110%] h-6 bg-gray-700 border-4 border-black rounded-full"></div>
+                    <span class="text-4xl md:text-5xl">🍬</span>
+                </div>
+                <div class="mt-2 font-bold bg-white border-2 border-black px-3 py-1 rounded shadow-[1px_1px_0px_black]">RESIDUAL</div>
+            </div>
+        </div>
+
+        <div id="gameModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 items-center justify-center">
+            <div class="bg-cyan-500 w-[90%] md:w-[400px] border-[5px] border-black rounded-xl p-6 text-center shadow-2xl relative">
+                <h2 id="modalTitle" class="text-4xl text-white font-new text-shadow-lg mb-4">LEVEL COMPLETE!</h2>
+                <p id="modalMessage" class="text-lg font-bold mb-6">Great job saving the planet!</p>
+                
+                <div class="flex flex-col gap-3">
+                    <button id="actionBtn" class="box bg-yellow-400 text-black py-3 rounded-lg text-xl font-bold shadow-btn-green hover:brightness-110 transition">
+                        NEXT LEVEL
+                    </button>
+                    <button id="menuBtn" class="box bg-white text-black py-3 rounded-lg text-xl font-bold shadow-btn-red hover:bg-gray-100 transition">
+                        BACK TO MENU
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../js/waste.js?v=1.1"></script>
+</body>
+</html>

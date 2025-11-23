@@ -5,47 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/output.css">
     <link rel="stylesheet" href="./css/background.css">
-    <link rel="shortcut icon" href="./assets/images/eco-fav-icon.jpg" type="image/x-icon">
+    <link rel="shortcut icon" href="./assets/images/eco-fav-icon.png" type="image/x-icon">
     <title>EcoQuest: Save the Planet</title>
 </head>
-<body class="h-screen">
-    
-    <main class="custom-background h-screen flex flex-col justify-center items-center">
+<body class="h-screen custom-background">
+    <main class="h-screen flex flex-col justify-center items-center" id="mainSection">
         <!-- Main Text And Buttons -->
         <div class="flex flex-col items-center translate-y-16">
             <h1 class="font-new eco text-white md:text-[100px] text-[60px] text-center tracking-wider uppercase text-shadow-logo leading-[0.9] md:leading-25">ECO QUEST</h1>
             <div class="flex flex-col md:flex-row items-center md:space-x-4 space-y-3 mt-6 bg-transparent">
-                <a href="../public/games/category.html" class="text-black text-center font-bold box bg-white py-3 px-6 rounded-lg w-60 md:w-52 shadow-btn-brown hover:bg-gray-300 transition duration-150 transform hover:translate-y-1">
+                <button id="renderCategory" class="text-black text-center font-bold box bg-white py-3 px-6 rounded-lg w-60 md:w-52 shadow-btn-brown hover:bg-gray-300 transition duration-150 transform hover:translate-y-1">
                     START ADVENTURE
-                </a>
+                </button>
                 <button id="howToPlay" class="text-black font-bold box py-3 px-6 md:-translate-y-1.5 bg-cyan-500 rounded-lg w-60 md:w-52 shadow-btn-blue hover:bg-sky-500 transition duration-150 transform hover:translate-y-1">
                     HOW TO PLAY
                 </button>
             </div>
         </div>
-
         <!-- Ninja Image -->
         <div class="relative md:top-23 top-14 overflow-hidden flex">
-
             <div class="w-70 translate-x-25">
                 <img src="./assets/images/trashbin.png" alt="🚮" class="w-40 md:translate-x-20 translate-y-6 md:translate-y-0">
                 <img src="./assets/images/plant.png" alt="🌱" class="w-40 md:translate-x-5 md:translate-y-20 translate-y-25">
             </div>
-
-            <!-- Ninja Image -->
             <img 
                 src="./assets/images/ninja.png" 
                 alt="Hero-Ninja"
                 class="md:w-160 md:h-140 w-160 h-90"
             />
-
             <div class="w-70 -translate-x-35">
                 <img src="./assets/images/light-coin.png" alt="💡" class="w-40 translate-x-5 translate-y-4">
                 <img src="./assets/images/turbine.png" alt="🍃" class="w-40 md:translate-x-20 md:translate-y-20 translate-y-35 translate-x-10">
             </div>
         </div>
-    </main>
-
-    <script src="./js/howToPlay.js"></script>
+    </main> 
+    <div id="category" class="hidden"></div>
+    <script type="module" src="./js/howToPlay.js?v=1.1"></script>
+    <script type="module" src="./js/level.js?v=1.1"></script>
 </body>
 </html>

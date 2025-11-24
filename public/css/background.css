@@ -53,3 +53,22 @@
     100% { transform: scale(0); opacity: 0;}
 }
 .bin-hover { transform: scale(1.05); filter: brightness(1.1); }
+.bg-cyan-500 {
+    /* Standard hex for cyan-500 */
+    background-color: #06b6d4 !important;
+}
+
+.bg-yellow-300 {
+    /* Standard hex for yellow-300 */
+    background-color: #fde047 !important;
+}
+
+.bg-yellow-400 {
+    /* Standard hex for yellow-400 */
+    background-color: #facc15 !important;
+}
+
+/* Note: 'bg-white' is usually safe, but adding it won't hurt */
+.bg-white {
+    background-color: #ffffff !important;
+}

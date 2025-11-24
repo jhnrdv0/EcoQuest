@@ -6,6 +6,7 @@ import { renderLevelSelection } from "./level.js";
 const body = document.querySelector('body'); // get the body from the dom
 const category = document.getElementById('category');
 const mainSection = document.getElementById('mainSection');
+const membersHeader = document.querySelector('header');
 
 // render category choices html elements
 const categoryHtml = `
@@ -42,10 +43,42 @@ const categoryHtml = `
     </div>
 `;
 
-// render how to play instructions
+// Render Members Modal
+const membersModal = `
+    <div class="fixed inset-0 bg-opacity-75 flex justify-center items-center z-50 bg-black/50 backdrop-blur-none" id="membersBackdrop">
+        <div class="bg-cyan-500 md:w-[50vw] w-[90%] max-w-2xl relative h-auto max-h-[85vh] p-4 md:p-8 rounded-xl shadow-2xl flex flex-col items-center space-y-4 box border-5 border-black">
+            
+            <div class="w-full overflow-y-auto custom-scrollbar p-4 bg-white/50 rounded-lg shadow-inner border-2 border-black">
+                <h1 class="font-new text-4xl md:text-5xl text-black text-center mb-6 pb-2 border-b-4 border-black font-extrabold text-shadow-md">
+                    GROUP 2
+                </h1>
+                
+                <div class="p-6 bg-white rounded-lg border border-gray-300 shadow-md flex flex-col items-center">
+                    <ul class="space-y-3 text-center text-black font-bold text-sm md:text-xl tracking-wide">
+                        <li class="hover:scale-105 transition-transform">RAMONEDA - JHONRHEN</li>
+                        <li class="hover:scale-105 transition-transform">BARBERO - JANREY</li>
+                        <li class="hover:scale-105 transition-transform">AGUILAR - JHONARD</li>
+                        <li class="hover:scale-105 transition-transform">LAVADOR - CLIFFORD</li>
+                        <li class="hover:scale-105 transition-transform">POGOY - MARK</li>
+                        <li class="hover:scale-105 transition-transform">VIERNES - ALDRENE</li>
+                        <li class="hover:scale-105 transition-transform">ESPAÑOLA - DHALE LAURITO</li>
+                        <li class="hover:scale-105 transition-transform">PAROT - VENZ</li>
+                        <li class="hover:scale-105 transition-transform">MENDOZA - SPYRONE</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="p-3 w-32 text-black font-bold box bg-white rounded-lg hover:bg-gray-300 transition duration-150 shadow-btn-red" id="closeMembersBtn">
+                CLOSE
+            </button>
+        </div>
+    </div>
+`;
+
+// render how to play instructions`  
 const howToPlayModal = `
     <div class="fixed inset-0 bg-opacity-75 flex justify-center items-center z-50 bg-black/50 backdrop-blur-none" id="howToPlayBackdrop">
-        <div class="bg-cyan-500 md:w-[60vw] w-[95%] max-w-4xl relative -left-8 md:left-0 -top-0 md:top-0 h-[90vh] p-4 md:p-8 rounded-xl shadow-2xl flex flex-col items-center space-y-2 box border-5 border-black">
+        <div class="bg-cyan-500 md:w-[60vw] w-[95%] max-w-4xl relative h-[90vh] p-4 md:p-8 rounded-xl shadow-2xl flex flex-col items-center space-y-2 box border-5 border-black">
             <div class="w-full h-full overflow-y-auto custom-scrollbar p-2 md:p-4 bg-white/50 rounded-lg shadow-inner border-2 border-black">
                 <h1 class="font-new text-4xl md:text-5xl text-black text-center mb-4 pb-2 border-b-4 border-black font-extrabold text-shadow-md">
                     EcoQuest: Save the Planet - How to Play
@@ -65,12 +98,12 @@ const howToPlayModal = `
                     </h2>
                     <ul class="list-disc space-y-2 pl-6 text-gray-800 text-lg">
                         <li>Levels: There are currently 4 distinct levels within each of the four main game categories.</li>
-                        <li>Categories: The game is divided into four main environmental challenges: Waste Segregation, Carbon Budget, Residual Waste Identification, and **Solar Catcher**.</li>
+                        <li>Categories: The game is divided into four main environmental challenges: Waste Segregation, Carbon Budget, Residual Waste Identification, and Solar Catcher.</li>
                         <li>Progression: You must complete a level to unlock the next level in that specific category.</li>
                         <li>Waste Segregation Goal: Drag and drop various trash items into the correct Bio, Recycle, or Residual bins within a time limit. </li>
                         <li>Carbon Budget Goal: Select a required number of low-carbon activities while staying under a specific CO₂ emission budget for the day.</li>
                         <li>Residual Waste Identification Goal: Quickly tap on or select all the designated residual waste items from a grid of different materials.</li>
-                        <li>Solar Catcher Goal: Adjust a solar panel's angle to catch falling sun rays and charge a battery to 100% before the day ends. [Image of solar panel adjusting angle to catch sun rays]</li>
+                        <li>Solar Catcher Goal: Adjust a solar panel's angle to catch falling sun rays and charge a battery to 100% before the day ends.</li>
                         <li>Lives/Failures: In games like Residual Waste Identification, you have limited lives (e.g., 2) before you lose the level.</li>
                         <li>Time Limits: Every level in the segregation and residual games has a strict time limit (e.g., 30 seconds).</li>
                         <li>Replayability: You can replay any unlocked level to try and improve your score or strategy.</li>
@@ -102,6 +135,31 @@ const howToPlayModal = `
         </div>
     </div>
 `;
+
+// Show Members Modal
+document.getElementById('membersButton').addEventListener('click', () => {
+    // Insert the modal into the body
+    body.insertAdjacentHTML('beforeend', membersModal); 
+
+    const membersBackdrop = document.getElementById('membersBackdrop');
+    const closeMembersBtn = document.getElementById('closeMembersBtn');
+
+    // Close logic for Button
+    if(closeMembersBtn) {
+        closeMembersBtn.addEventListener('click', () => {
+            if (membersBackdrop) membersBackdrop.remove();
+        });
+    }
+
+    // Close logic for Backdrop click
+    if(membersBackdrop) {
+        membersBackdrop.addEventListener('click', (event) => {
+            if(event.target === membersBackdrop) {
+                membersBackdrop.remove();
+            }
+        });
+    }
+});
 
 document.getElementById('howToPlay').addEventListener('click', () => {
     // Insert the modal from the body
@@ -136,6 +194,9 @@ function showCategoryChoices() {
     category.innerHTML = categoryHtml;
     mainSection.classList.add('hidden');
     category.classList.remove('hidden');
+
+    if(membersHeader) membersHeader.classList.add('hidden');
+
     // Re-attach listener after innerHTML
     setUpHomeButton(); // Re attach listener after the render of category
 }
@@ -153,6 +214,9 @@ function setUpHomeButton() {
 
             mainSection.classList.remove('hidden');
             category.classList.add('hidden');
+
+            // Show members btn
+            if(membersHeader) membersHeader.classList.remove('hidden');
         });
     }
 }
@@ -201,13 +265,16 @@ function checkInitialHash() {
 
         mainSection.classList.add('hidden');
         category.classList.remove('hidden');
+        if(membersHeader) membersHeader.classList.add('hidden');
     }else if(currentHash === "#category") {
         showCategoryChoices();
         mainSection.classList.add('hidden');
         category.classList.remove('hidden');
+        if(membersHeader) membersHeader.classList.add('hidden');
     }else if(currentHash === "" || "#home") {
         mainSection.classList.remove('hidden');
         category.classList.add('hidden');
+        if(membersHeader) membersHeader.classList.remove('hidden');
     }
 }
 

@@ -1,10 +1,10 @@
 // --- Configuration Data ---
 const carbonActivities = {
-    // Icons: 🚗 Car, 🚲 Bike, 🍔 Burger, 🥗 Salad, 🏠 Home, 💡 Lightbulb
     "Bus (10km)": { cost: 0.5, icon: "🚌", isLowCarbon: true },
     "Large Car (10km)": { cost: 2.0, icon: "🚗", isLowCarbon: false },
     "Bicycle (10km)": { cost: 0.0, icon: "🚲", isLowCarbon: true },
     "Short Flight": { cost: 15.0, icon: "✈️", isLowCarbon: false },
+    "Long-Haul Business Class Flight": { cost: 40.0, icon: "🛫", isLowCarbon: false }, // Extreme cost added
     "Beef Meal": { cost: 3.5, icon: "🥩", isLowCarbon: false },
     "Vegan Meal": { cost: 0.2, icon: "🥗", isLowCarbon: true },
     "Heating to 22°C": { cost: 1.5, icon: "🔥", isLowCarbon: false },
@@ -19,15 +19,23 @@ const carbonActivities = {
     "Leave Lights On": { cost: 0.5, icon: "💡", isLowCarbon: false },
     "LED Bulbs": { cost: 0.1, icon: "🔦", isLowCarbon: true },
     "Cold Wash Laundry": { cost: 0.2, icon: "🧺", isLowCarbon: true },
-    "Hot Wash Laundry": { cost: 1.0, icon: "♨️", isLowCarbon: false }
+    "Hot Wash Laundry": { cost: 1.0, icon: "♨️", isLowCarbon: false },
+    "Daily Car Commute (Solo)": { cost: 4.5, icon: "🚦", isLowCarbon: false }, 
+    "High-Speed Train (Long)": { cost: 8.0, icon: "🚄", isLowCarbon: false }, // Higher than Short Flight but less than Business
+    "Large SUV Purchase": { cost: 10.0, icon: "🚙", isLowCarbon: false }, // Embodied carbon of manufacturing
+    "Out-of-Season Imported Fruit": { cost: 2.5, icon: "🍇", isLowCarbon: false }
 };
 
-// --- Dynamic Level Configuration ---
+// --- Dynamic Level Configuration (MADE HARDER) ---
 function getLevelConfig(levelNumber) {
     // Difficulty Scaling
-    const numChoices = 4 + (levelNumber * 2); // Level 1 = 6 items, Level 2 = 8 items...
-    const budget = 5.0 + ((levelNumber - 1) * 0.5); // Slightly increasing budget
-    const targetLowCarbonChoices = 3 + Math.floor((levelNumber - 1) / 1); 
+    const numChoices = 4 + (levelNumber * 2); 
+    
+    // **DIFFICULTY CHANGE 1: REDUCE STARTING BUDGET**
+    const budget = 3.0 + ((levelNumber - 1) * 0.2); // Starts at 3.0, increases by 0.2 each level
+    
+    // **DIFFICULTY CHANGE 2: INCREASE TARGET LOW CARBON CHOICES**
+    const targetLowCarbonChoices = 4 + Math.floor((levelNumber - 1) * 1.5); // Starts at 4, increases by 1 or 2 faster
 
     return {
         name: `Level ${levelNumber}`,
@@ -152,7 +160,6 @@ function renderChoiceCards() {
             <div class="text-sm font-extrabold ${costColor}">
                 ${costSign}${displayCost} kg CO₂
             </div>
-            <!-- Overlay for Success/Fail -->
             <div class="status-overlay absolute inset-0 bg-white/80 z-10 hidden flex-col items-center justify-center rounded-xl">
                 <span class="status-icon text-5xl"></span>
             </div>
@@ -341,4 +348,4 @@ document.addEventListener('DOMContentLoaded', () => {
         
         startGame(config);
     });
-}); 
+});

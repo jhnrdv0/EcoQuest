@@ -26,15 +26,12 @@ const carbonActivities = {
     "Out-of-Season Imported Fruit": { cost: 2.5, icon: "🍇", isLowCarbon: false }
 };
 
-// --- Dynamic Level Configuration (MADE HARDER) ---
+// Dynamic Level Configuration 
 function getLevelConfig(levelNumber) {
-    // Difficulty Scaling
     const numChoices = 4 + (levelNumber * 2); 
     
-    // **DIFFICULTY CHANGE 1: REDUCE STARTING BUDGET**
     const budget = 3.0 + ((levelNumber - 1) * 0.2); // Starts at 3.0, increases by 0.2 each level
     
-    // **DIFFICULTY CHANGE 2: INCREASE TARGET LOW CARBON CHOICES**
     const targetLowCarbonChoices = 4 + Math.floor((levelNumber - 1) * 1.5); // Starts at 4, increases by 1 or 2 faster
 
     return {

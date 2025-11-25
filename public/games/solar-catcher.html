@@ -9,14 +9,12 @@
     <title>EcoQuest | Solar Power Game</title>
     <style>
         .box { border: 4px solid #000; box-shadow: 4px 4px 0px #000; }
+
         .shadow-btn-green { box-shadow: 4px 4px 0px #047857; }
+        
         .text-shadow-lg { text-shadow: 2px 2px #000; }
         canvas { touch-action: none; }
         .btn-press:active { transform: scale(0.9); background-color: rgba(255,255,255,0.4); }
-        
-        /* Force hide mobile controls ONLY on screens larger than 1024px (Desktops).
-           Tablets (768px - 1023px) will still see the buttons.
-        */
         @media (min-width: 1024px) {
             .mobile-controls { display: none !important; }
         }

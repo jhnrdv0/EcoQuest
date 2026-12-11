@@ -43,38 +43,6 @@ const categoryHtml = `
     </div>
 `;
 
-// Render Members Modal
-const membersModal = `
-    <div class="fixed inset-0 bg-opacity-75 flex justify-center items-center z-50 bg-black/50 backdrop-blur-none" id="membersBackdrop">
-        <div class="bg-cyan-500 md:w-[50vw] w-[90%] max-w-2xl relative h-auto max-h-[85vh] p-4 md:p-8 rounded-xl shadow-2xl flex flex-col items-center space-y-4 box border-5 border-black">
-            
-            <div class="w-full overflow-y-auto custom-scrollbar p-4 bg-white/50 rounded-lg shadow-inner border-2 border-black">
-                <h1 class="font-new text-4xl md:text-5xl text-black text-center mb-6 pb-2 border-b-4 border-black font-extrabold text-shadow-md">
-                    GROUP 2
-                </h1>
-                
-                <div class="p-6 bg-white rounded-lg border border-gray-300 shadow-md flex flex-col items-center">
-                    <ul class="space-y-3 text-center text-black font-bold text-sm md:text-xl tracking-wide">
-                        <li class="hover:scale-105 transition-transform">RAMONEDA - JHONRHEN</li>
-                        <li class="hover:scale-105 transition-transform">BARBERO - JANREY</li>
-                        <li class="hover:scale-105 transition-transform">AGUILAR - JHONARD</li>
-                        <li class="hover:scale-105 transition-transform">LAVADOR - CLIFFORD</li>
-                        <li class="hover:scale-105 transition-transform">POGOY - MARK</li>
-                        <li class="hover:scale-105 transition-transform">VIERNES - ALDRENE</li>
-                        <li class="hover:scale-105 transition-transform">ESPAÑOLA - DHALE LAURITO</li>
-                        <li class="hover:scale-105 transition-transform">PAROT - VENZ</li>
-                        <li class="hover:scale-105 transition-transform">MENDOZA - SPYRONE</li>
-                    </ul>
-                </div>
-            </div>
-
-            <button class="p-3 w-32 text-black font-bold box bg-white rounded-lg hover:bg-gray-300 transition duration-150 shadow-btn-red" id="closeMembersBtn">
-                CLOSE
-            </button>
-        </div>
-    </div>
-`;
-
 // render how to play instructions`  
 const howToPlayModal = `
     <div class="fixed inset-0 bg-opacity-75 flex justify-center items-center z-50 bg-black/50 backdrop-blur-none" id="howToPlayBackdrop">
@@ -135,31 +103,6 @@ const howToPlayModal = `
         </div>
     </div>
 `;
-
-// Show Members Modal
-document.getElementById('membersButton').addEventListener('click', () => {
-    // Insert the modal into the body
-    body.insertAdjacentHTML('beforeend', membersModal); 
-
-    const membersBackdrop = document.getElementById('membersBackdrop');
-    const closeMembersBtn = document.getElementById('closeMembersBtn');
-
-    // Close logic for Button
-    if(closeMembersBtn) {
-        closeMembersBtn.addEventListener('click', () => {
-            if (membersBackdrop) membersBackdrop.remove();
-        });
-    }
-
-    // Close logic for Backdrop click
-    if(membersBackdrop) {
-        membersBackdrop.addEventListener('click', (event) => {
-            if(event.target === membersBackdrop) {
-                membersBackdrop.remove();
-            }
-        });
-    }
-});
 
 document.getElementById('howToPlay').addEventListener('click', () => {
     // Insert the modal from the body
